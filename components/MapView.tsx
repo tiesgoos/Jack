@@ -52,30 +52,40 @@ function FixSize() {
   return null;
 }
 
+/**
+ * Allebei zonder API-sleutel.
+ *
+ * CARTO is er bewust uit: dat serveert sinds kort tegels met "API KEY
+ * REQUIRED" eroverheen, en wel met een nette HTTP 200, dus Leaflet merkt
+ * er niets van en een foutterugval slaat nooit aan.
+ *
+ * Esri's Dark Gray is de standaard: al donker, past bij de rest. Hij houdt
+ * alleen op bij zoom 16, dus daarboven schaalt Leaflet de tegels van zoom 16
+ * op (maxNativeZoom). Valt Esri uit, dan de gewone OSM-tegels, die licht zijn
+ * en met een CSS-filter donker worden gemaakt.
+ */
 const BASEMAPS = {
-  carto: {
-    url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    maxZoom: 20,
-    subdomains: "abcd",
+  esri: {
+    url: "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+    attribution: "Tegels &copy; Esri, HERE, Garmin, &copy; OpenStreetMap-bijdragers",
+    maxZoom: 19,
+    maxNativeZoom: 16,
+    subdomains: "abc",
+    className: "",
   },
   osm: {
     url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     attribution:
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bijdragers',
     maxZoom: 19,
+    maxNativeZoom: 19,
     subdomains: "abc",
+    className: "tiles-dark",
   },
 } as const;
 
-/**
- * Geen van beide tegelservers vraagt om een sleutel. Doet de ene het toch
- * niet (storing, adblocker, streng netwerk), dan stappen we over op de
- * standaardtegels van OpenStreetMap in plaats van een lege kaart te tonen.
- */
 function BaseTiles() {
-  const [source, setSource] = useState<keyof typeof BASEMAPS>("carto");
+  const [source, setSource] = useState<keyof typeof BASEMAPS>("esri");
   const errors = useRef(0);
   const cfg = BASEMAPS[source];
 
@@ -85,11 +95,13 @@ function BaseTiles() {
       url={cfg.url}
       attribution={cfg.attribution}
       maxZoom={cfg.maxZoom}
+      maxNativeZoom={cfg.maxNativeZoom}
       subdomains={cfg.subdomains}
+      className={cfg.className}
       eventHandlers={{
         tileerror: () => {
           errors.current += 1;
-          if (source === "carto" && errors.current >= 4) setSource("osm");
+          if (source === "esri" && errors.current >= 4) setSource("osm");
         },
         tileload: () => {
           errors.current = 0;
@@ -143,7 +155,7 @@ export default function MapView({
       <BaseTiles />
       <FixSize />
 
-      <Recenter center={focus} zoom={17} />
+      <Recenter center={focus} zoom={16} />
 
       {me && <Marker position={[me.lat, me.lon]} icon={meIcon} />}
 

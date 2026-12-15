@@ -1,0 +1,300 @@
+{
+  "$schema": "Handmatige curatie. brown=true -> staat op de kaart. beerPrice = prijs van een klein fluitje/vaasje in euro, handmatig ingevuld.",
+  "updatedAt": "2026-12-15",
+  "cafes": [
+    {
+      "id": "node/391800517",
+      "name": "'t Sluisje",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/1447362298",
+      "name": "'t Smalle",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/251168509",
+      "name": "Café 't Loosje",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2186331503",
+      "name": "Café 't Papeneiland",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/251165506",
+      "name": "Café Bern",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2720879301",
+      "name": "Café De Blauwe Pan",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/5810991753",
+      "name": "Café de Dokter",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2720873941",
+      "name": "Café de Tuin",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/1415725026",
+      "name": "Café Eijlders",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/264588720",
+      "name": "Cafe Eik en Linde",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/10120366020",
+      "name": "Cafe Hegeraad",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/12564924130",
+      "name": "Café het Molenpad",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/279405755",
+      "name": "Café Heuvel",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2721521364",
+      "name": "Café Karpershoek",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/1221258124",
+      "name": "Café Katoen",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/500841654",
+      "name": "Café Nol",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/1310911746",
+      "name": "Café Pieper",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/252111330",
+      "name": "Café Scharrebier",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/616765675",
+      "name": "Café Thijssen",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/538535045",
+      "name": "Cafe Van Zuylen",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/936532412",
+      "name": "Cafe Welling",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/5696710525",
+      "name": "Chris",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/558302964",
+      "name": "De Blauwe Druif",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2857695585",
+      "name": "De Doffer",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2741083814",
+      "name": "De Druif",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/858208357",
+      "name": "De Engelbewaarder",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/251156412",
+      "name": "De Groene Olifant",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2720811905",
+      "name": "De Kat in de Wijngaert",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2721831423",
+      "name": "De Laurierboom",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/261633545",
+      "name": "De Magere Brug",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/351416502",
+      "name": "De Pels",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/1578160237",
+      "name": "De Reiger",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/936467760",
+      "name": "De Spuyt",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/272811437",
+      "name": "Het Paardje",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/725239184",
+      "name": "Hoppe",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/359249111",
+      "name": "In de Wildeman",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/251127914",
+      "name": "In't Aepjen",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/349012999",
+      "name": "Onder de Ooievaar",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/1083518275",
+      "name": "Oosterling",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/858193791",
+      "name": "Sluyswacht",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2720969381",
+      "name": "Twee Zwaantjes",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/469327701",
+      "name": "Wynand Fockink",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-ink: #0c0908;
+  --color-panel: #171210;
+  --color-panel-2: #221a16;
+  --color-edge: #3a2b23;
+  --color-amber: #e8a33d;
+  --color-amber-dim: #a9742a;
+  --color-foam: #f2e4cd;
+  --color-muted: #9b8a7c;
+  --color-open: #6fbf73;
+  --color-shut: #b4564f;
+  --font-display: ui-serif, Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--color-ink);
+  color: var(--color-foam);
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Donkere kaarttegels passend bij de rest */
+.leaflet-container {
+  background: #0c0908;
+  font: inherit;
+}
+
+.leaflet-control-attribution {
+  background: rgba(12, 9, 8, 0.75) !important;
+  color: var(--color-muted) !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--color-amber-dim) !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--color-panel-2);
+  color: var(--color-foam);
+  border: 1px solid var(--color-edge);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  min-width: 190px;
+}
+
+.leaflet-popup-close-button {
+  color: var(--color-muted) !important;
+}
+
+.pin {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-amber-dim);
+  background: #1c1512;
+  color: var(--color-amber);
+  font-size: 13px;
+  line-height: 1;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.pin--open {
+  border-color: var(--color-open);
+  color: var(--color-open);
+}
+
+.pin--target {
+  border-color: var(--color-amber);
+  background: var(--color-amber);
+  color: #1c1512;
+  transform: scale(1.18);
+}
+
+.pin--me {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #0c0908;
+  background: #4ea1ff;
+  box-shadow: 0 0 0 4px rgba(78, 161, 255, 0.25);
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  70% { transform: scale(1.25); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

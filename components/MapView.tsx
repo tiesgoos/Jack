@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 import L from "leaflet";
 import type { CafeWithDistance } from "@/lib/types";
@@ -28,6 +28,76 @@ const meIcon = L.divIcon({
   iconSize: [16, 16],
   iconAnchor: [8, 8],
 });
+
+/**
+ * De kaart krijgt zijn maat pas als het tabblad zichtbaar is. Zonder deze
+ * invalidateSize blijft hij soms leeg of staat hij half buiten beeld.
+ */
+function FixSize() {
+  const map = useMap();
+  useEffect(() => {
+    const fix = () => map.invalidateSize();
+    fix();
+    const t1 = setTimeout(fix, 120);
+    const t2 = setTimeout(fix, 600);
+    window.addEventListener("resize", fix);
+    window.addEventListener("orientationchange", fix);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      window.removeEventListener("resize", fix);
+      window.removeEventListener("orientationchange", fix);
+    };
+  }, [map]);
+  return null;
+}
+
+const BASEMAPS = {
+  carto: {
+    url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    maxZoom: 20,
+    subdomains: "abcd",
+  },
+  osm: {
+    url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bijdragers',
+    maxZoom: 19,
+    subdomains: "abc",
+  },
+} as const;
+
+/**
+ * Geen van beide tegelservers vraagt om een sleutel. Doet de ene het toch
+ * niet (storing, adblocker, streng netwerk), dan stappen we over op de
+ * standaardtegels van OpenStreetMap in plaats van een lege kaart te tonen.
+ */
+function BaseTiles() {
+  const [source, setSource] = useState<keyof typeof BASEMAPS>("carto");
+  const errors = useRef(0);
+  const cfg = BASEMAPS[source];
+
+  return (
+    <TileLayer
+      key={source}
+      url={cfg.url}
+      attribution={cfg.attribution}
+      maxZoom={cfg.maxZoom}
+      subdomains={cfg.subdomains}
+      eventHandlers={{
+        tileerror: () => {
+          errors.current += 1;
+          if (source === "carto" && errors.current >= 4) setSource("osm");
+        },
+        tileload: () => {
+          errors.current = 0;
+        },
+      }}
+    />
+  );
+}
 
 function Recenter({
   center,
@@ -67,14 +137,11 @@ export default function MapView({
       center={center}
       zoom={me ? 15 : 14}
       zoomControl={false}
-      className="h-full w-full"
+      className="absolute inset-0 h-full w-full"
       preferCanvas
     >
-      <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        maxZoom={20}
-      />
+      <BaseTiles />
+      <FixSize />
 
       <Recenter center={focus} zoom={17} />
 

@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Cafe, CafeEdit, CafeWithDistance } from "@/lib/types";
 import { applyEdits, OWN_PREFIX } from "@/lib/edits";
-import { bearingDegrees, distanceMeters, formatDistance, walkingMinutes } from "@/lib/geo";
+import { angleDelta, bearingDegrees, distanceMeters, formatDistance, walkingMinutes } from "@/lib/geo";
 import { evaluateHours } from "@/lib/hours";
 import { useCompassHeading, useGeolocation } from "@/lib/useGeo";
 import Compass, { direction } from "@/components/Compass";
@@ -13,6 +13,7 @@ import CafeEditor from "@/components/CafeEditor";
 import CafeSheet from "@/components/CafeSheet";
 import Curator from "@/components/Curator";
 import InstallHint from "@/components/InstallHint";
+import { useSpring } from "@/lib/useSpring";
 import { useServiceWorker } from "@/lib/usePwa";
 
 const MapView = dynamic(
@@ -254,141 +255,174 @@ export default function App({
   }, []);
 
   const hours = target ? evaluateHours(target.openingHours) : null;
-  const arrived = !!target && target.distance <= ARRIVED_METERS;
+  const arrived = !!geo.position && !!target && target.distance <= ARRIVED_METERS;
+
+  // Loop je goed? Pas weer uit bij een grotere afwijking, anders knippert het
+  // scherm als je hand een beetje beweegt.
+  const [onCourse, setOnCourse] = useState(false);
+  const deviation =
+    geo.position && target && compass.heading != null
+      ? Math.abs(angleDelta(compass.heading, target.bearing))
+      : null;
+  const nextOnCourse = deviation != null && deviation < (onCourse ? 24 : 15);
+  if (nextOnCourse !== onCourse) setOnCourse(nextOnCourse);
+  const aligned = tab === "kompas" && (onCourse || arrived);
+
+  // De balk van de telefoon kleurt mee
+  useEffect(() => {
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", aligned ? "#ffc52e" : "#ffffff");
+  }, [aligned]);
+
+  const shownDistance = useSpring(
+    geo.position && target ? target.distance : 0,
+    17,
+    0.5
+  );
 
   return (
-    <main className="relative mx-auto flex h-[100dvh] max-w-screen-sm flex-col overflow-hidden bg-ink">
-      <header className="flex items-center justify-between gap-3 px-5 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <div className="min-w-0">
-          <h1 className="whitespace-nowrap font-display text-base leading-none text-foam min-[360px]:text-[1.35rem]">
-            Bruine Kroegen
-          </h1>
-          <p className="mt-1 text-xs text-muted">
-            {openNow
-              ? `${visible.length} van ${brown.length}, dichte verborgen`
-              : `${brown.length} in Amsterdam`}
-          </p>
-        </div>
-        <div className="flex shrink-0 gap-2">
+    <main
+      className={`stage relative mx-auto flex h-[100dvh] max-w-screen-sm flex-col overflow-hidden bg-paper ${
+        aligned ? "stage--aligned" : ""
+      }`}
+    >
+      <header className="flex min-h-11 items-center justify-between gap-3 px-6 pt-[max(1rem,env(safe-area-inset-top))]">
+        <h1 className="font-bold">Bruine Kroegen</h1>
+        <div className="flex gap-5">
           <button
             onClick={toggleOpenNow}
             aria-pressed={openNow}
-            className={`min-h-11 rounded-md border px-3 text-sm font-medium transition-colors ${
-              openNow
-                ? "border-parchment bg-parchment text-sepia"
-                : "border-edge text-foam"
-            }`}
+            className="flex min-h-11 items-center gap-2"
           >
+            <span
+              aria-hidden
+              className={`h-3.5 w-3.5 rounded-full border-2 border-ink transition-colors ${
+                openNow ? "bg-ink" : ""
+              }`}
+            />
             Nu open
           </button>
-          <button
-            onClick={() => setCurating(true)}
-            className="min-h-11 rounded-md border border-edge px-3 text-sm text-foam"
-          >
-            Wijzig
-          </button>
+          {tab === "lijst" && (
+            <button
+              onClick={() => setCurating(true)}
+              className="min-h-11 underline underline-offset-4"
+            >
+              Wijzig
+            </button>
+          )}
         </div>
       </header>
 
       <section className="relative flex-1 overflow-hidden">
         {tab === "kompas" && (
-          <div className="planks flex h-full flex-col items-center overflow-y-auto px-5 pb-4 pt-3 no-scrollbar">
-            <div className="compass-box grid min-h-44 w-full flex-1 place-items-center">
+          <div className="flex h-full flex-col overflow-y-auto px-6 pb-3 pt-2 no-scrollbar">
+            {geo.position && target ? (
+              <div className="shrink-0">
+                <p className="text-[clamp(3.75rem,14dvh,6.5rem)] font-bold leading-[0.95] tracking-[-0.03em] tabular-nums">
+                  {arrived ? "Hier" : formatDistance(shownDistance)}
+                </p>
+                <p className="mt-1 text-[1.375rem] leading-tight">
+                  {arrived
+                    ? "Je bent er"
+                    : direction(target.bearing, compass.heading)}
+                </p>
+              </div>
+            ) : (
+              <p className="max-w-[9em] shrink-0 text-[clamp(2.5rem,8dvh,3.75rem)] font-bold leading-[0.98] tracking-[-0.025em]">
+                {geo.position
+                  ? "Alles is nu dicht"
+                  : "Naar de dichtstbijzijnde bruine kroeg"}
+              </p>
+            )}
+
+            <div className="compass-box my-3 grid min-h-24 w-full flex-1 place-items-center">
               <Compass
                 bearing={target && geo.position ? target.bearing : null}
                 heading={compass.heading}
+                arrived={arrived}
               />
             </div>
 
-            <div className="w-full shrink-0 pt-4 text-center">
+            <div className="shrink-0">
               {!geo.position ? (
                 <>
-                  <p className="mx-auto max-w-xs leading-snug text-foam">
-                    {geo.status === "denied"
-                      ? "Je locatie staat uit voor deze site. Zet hem aan in je browserinstellingen en probeer het opnieuw."
-                      : geo.message ??
-                        "Zet je locatie aan, dan wijst de naald naar de dichtstbijzijnde bruine kroeg."}
-                  </p>
+                  {(geo.status === "denied" || geo.message) && (
+                    <p className="mb-3 leading-snug">
+                      {geo.status === "denied"
+                        ? "Je locatie staat uit voor deze site. Zet hem aan in je browserinstellingen en probeer het opnieuw."
+                        : geo.message}
+                    </p>
+                  )}
                   <button
                     onClick={startTracking}
-                    className="mt-5 min-h-13 w-full max-w-xs rounded-md bg-tap px-6 text-lg font-semibold text-foam"
+                    className="min-h-14 w-full rounded-full bg-ink px-6 text-xl font-bold text-paper"
                   >
                     {geo.status === "asking" ? "Zoeken…" : "Wijs me de weg"}
                   </button>
                 </>
               ) : target ? (
                 <>
-                  <button
-                    onClick={() => setSheetId(target.id)}
-                    className="block w-full"
-                  >
-                    <span className="block font-antique text-2xl leading-tight text-amber">
-                      {arrived
-                        ? "Je bent er"
-                        : `${formatDistance(target.distance)}, ${direction(
-                            target.bearing,
-                            compass.heading
-                          )}`}
-                    </span>
-                    <span className="mt-1 block text-balance font-display text-[2.1rem] leading-[1.1] text-foam">
-                      {target.name}
-                    </span>
-                    <span
-                      className="mt-1.5 block"
-                      style={{
-                        color: hours?.open
-                          ? "var(--color-open)"
-                          : hours?.known
-                            ? "var(--color-shut)"
-                            : "var(--color-muted)",
-                      }}
-                    >
-                      {hours?.label}
-                    </span>
-                    <span className="block text-muted">
-                      {walkingMinutes(target.distance)} min lopen
-                      {target.beerPrice != null
-                        ? `, vaasje € ${target.beerPrice.toFixed(2)}`
-                        : ""}
-                    </span>
-                  </button>
-
-                  {compass.status === "needs-permission" && (
+                  <div className="flex items-end justify-between gap-3">
                     <button
-                      onClick={compass.request}
-                      className="mt-4 min-h-12 w-full rounded-md bg-tap px-4 font-semibold text-foam"
+                      onClick={() => setSheetId(target.id)}
+                      className="min-w-0 flex-1 text-left"
                     >
-                      Zet het kompas aan
+                      <span className="block text-balance text-[1.875rem] font-bold leading-[1.02] tracking-tight">
+                        {target.name}
+                      </span>
+                      <span className="mt-1 block leading-snug">
+                        {hours?.label}
+                        <br />
+                        {walkingMinutes(target.distance)} min lopen
+                        {target.beerPrice != null
+                          ? `, vaasje € ${target.beerPrice.toFixed(2)}`
+                          : ""}
+                      </span>
                     </button>
-                  )}
+                    <div className="-mr-3 flex shrink-0">
+                      <button
+                        onClick={() => cycleTarget(-1)}
+                        aria-label="Vorige kroeg"
+                        className="grid h-12 w-12 place-items-center"
+                      >
+                        <Chevron d="M16 5 8 13l8 8" />
+                      </button>
+                      <button
+                        onClick={() => cycleTarget(1)}
+                        aria-label="Volgende kroeg"
+                        className="grid h-12 w-12 place-items-center"
+                      >
+                        <Chevron d="M10 5l8 8-8 8" />
+                      </button>
+                    </div>
+                  </div>
 
-                  <div className="mt-4 flex gap-2">
-                    <button
-                      onClick={() => cycleTarget(-1)}
-                      aria-label="Vorige kroeg"
-                      className="min-h-12 w-14 rounded-md border border-edge bg-panel text-xl text-foam"
-                    >
-                      ←
-                    </button>
+                  <div className="mt-3 flex gap-2">
+                    {compass.status === "needs-permission" && (
+                      <button
+                        onClick={compass.request}
+                        className="min-h-13 flex-1 whitespace-nowrap rounded-full bg-ink px-3 font-bold text-paper"
+                      >
+                        Zet het kompas aan
+                      </button>
+                    )}
                     <button
                       onClick={() => openOnMap(target)}
-                      className="min-h-12 flex-1 rounded-md bg-parchment px-4 font-semibold text-sepia"
+                      className={`min-h-13 flex-1 rounded-full px-4 font-bold ${
+                        compass.status === "needs-permission"
+                          ? "border-2 border-ink"
+                          : "bg-ink text-paper"
+                      }`}
                     >
                       Toon op kaart
-                    </button>
-                    <button
-                      onClick={() => cycleTarget(1)}
-                      aria-label="Volgende kroeg"
-                      className="min-h-12 w-14 rounded-md border border-edge bg-panel text-xl text-foam"
-                    >
-                      →
                     </button>
                   </div>
 
                   {target.id !== visible[0].id && (
                     <button
                       onClick={() => setTargetId(null)}
-                      className="mt-1 min-h-11 text-amber underline underline-offset-4"
+                      className="min-h-11 underline underline-offset-4"
                     >
                       Terug naar de dichtstbijzijnde
                     </button>
@@ -397,17 +431,16 @@ export default function App({
                   {(compass.status === "denied" ||
                     compass.status === "unsupported" ||
                     (compass.status === "idle" && compass.heading == null)) && (
-                    <p className="mt-2 text-sm text-muted">
+                    <p className="mt-2 text-base leading-snug">
                       {compass.status === "denied"
-                        ? "Kompas geweigerd, dus noord staat boven."
-                        : "Geen kompas gevonden, dus noord staat boven."}
+                        ? "Kompas geweigerd, dus boven is het noorden."
+                        : "Geen kompas gevonden, dus boven is het noorden."}
                     </p>
                   )}
                 </>
               ) : (
-                <p className="py-6 text-foam">
-                  Geen kroeg open op dit uur. Zet &quot;Nu open&quot; uit om ze
-                  allemaal te zien.
+                <p className="leading-snug">
+                  Zet Nu open uit om alle kroegen te zien.
                 </p>
               )}
             </div>
@@ -429,6 +462,9 @@ export default function App({
 
         {tab === "lijst" && (
           <div className="h-full overflow-y-auto no-scrollbar">
+            <h2 className="px-6 pb-3 pt-4 text-[3.25rem] font-bold leading-[0.95] tracking-[-0.025em]">
+              Dichtbij
+            </h2>
             <CafeList
               cafes={visible}
               targetId={target?.id ?? null}
@@ -438,7 +474,9 @@ export default function App({
                 setSheetId(id);
               }}
             />
-            <p className="px-5 py-6 text-center text-[11px] leading-relaxed text-muted">
+            <p className="px-6 py-6 text-base leading-snug text-muted">
+              {visible.length} van {brown.length} kroegen
+              {openNow ? ", dichte verborgen" : ""}.{" "}
               Gegevens van OpenStreetMap
               {liveSource === "overpass-live" ? " (live)" : ` (${meta.fetchedAt.slice(0, 10)})`}
               . Selectie bijgewerkt {meta.curatedAt}.
@@ -491,14 +529,16 @@ export default function App({
 
       {tab === "kompas" && <InstallHint />}
 
-      <nav className="grid grid-cols-3 gap-1 border-t border-edge bg-panel px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2">
+      <nav className="flex gap-7 px-6 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-1">
         {(["kompas", "kaart", "lijst"] as Tab[]).map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
             aria-current={tab === t ? "page" : undefined}
-            className={`min-h-11 rounded-md capitalize transition-colors ${
-              tab === t ? "bg-parchment font-semibold text-sepia" : "text-foam"
+            className={`min-h-12 capitalize ${
+              tab === t
+                ? "font-bold underline decoration-2 underline-offset-8"
+                : ""
             }`}
           >
             {t}
@@ -506,5 +546,22 @@ export default function App({
         ))}
       </nav>
     </main>
+  );
+}
+
+function Chevron({ d }: { d: string }) {
+  return (
+    <svg
+      viewBox="0 0 26 26"
+      className="h-7 w-7"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d={d} />
+    </svg>
   );
 }

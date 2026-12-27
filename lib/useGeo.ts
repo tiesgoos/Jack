@@ -166,30 +166,3 @@ export function useCompassHeading() {
 
   return { heading, status, request };
 }
-
-/** Vloeiende hoek: volgt een doelhoek zonder bij 359° -> 1° rond te tollen. */
-export function useSmoothAngle(target: number | null, factor = 0.18) {
-  const [angle, setAngle] = useState(target ?? 0);
-  const current = useRef(target ?? 0);
-  const goal = useRef(target ?? 0);
-
-  useEffect(() => {
-    if (target == null) return;
-    goal.current += ((((target - goal.current) % 360) + 540) % 360) - 180;
-
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let frame = 0;
-    const tick = () => {
-      const diff = goal.current - current.current;
-      const done = still || Math.abs(diff) < 0.05;
-      current.current = done ? goal.current : current.current + diff * factor;
-      setAngle(current.current);
-      // Stoppen als hij er is, anders tekent hij door en kost dat batterij.
-      if (!done) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [target, factor]);
-
-  return angle;
-}

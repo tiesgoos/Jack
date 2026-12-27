@@ -9,7 +9,7 @@ const DAY_NAMES = [
   "Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag", "Zondag",
 ];
 const field =
-  "mt-1 block w-full rounded-md border border-edge bg-ink px-3 py-2.5 text-base text-foam placeholder:text-muted/70";
+  "mt-1 block w-full rounded-md border border-line bg-paper px-3 py-2.5 text-base text-ink placeholder:text-muted";
 
 /** Beginwaarden voor de tijden, uit het weekoverzicht dat de app al toont. */
 function weekFrom(expr: string | null): DayHours[] {
@@ -76,23 +76,23 @@ export default function CafeEditor({
     <form
       onSubmit={submit}
       onChange={() => setError(null)}
-      className="absolute inset-0 z-[1400] flex flex-col bg-panel"
+      className="absolute inset-0 z-[1400] flex flex-col bg-paper"
     >
-      <header className="flex items-center justify-between gap-3 px-5 py-3">
-        <h2 className="font-display text-2xl text-foam">
+      <header className="flex items-center justify-between gap-3 px-6 py-3">
+        <h2 className="font-bold tracking-tight text-2xl text-ink">
           {cafe ? "Kroeg aanpassen" : "Kroeg toevoegen"}
         </h2>
         <button
           type="button"
           onClick={onClose}
-          className="min-h-11 rounded-md border border-edge px-3 text-sm text-foam"
+          className="min-h-11 rounded-full border-2 border-ink px-4 text-base text-ink"
         >
           Annuleer
         </button>
       </header>
 
-      <div className="flex-1 space-y-5 overflow-y-auto px-5 pb-6 pt-2 no-scrollbar">
-        <label className="block text-sm text-foam">
+      <div className="flex-1 space-y-5 overflow-y-auto px-6 pb-6 pt-2 no-scrollbar">
+        <label className="block text-base text-ink">
           Naam
           <input
             className={field}
@@ -100,7 +100,7 @@ export default function CafeEditor({
             onChange={(e) => setName(e.target.value)}
           />
         </label>
-        <label className="block text-sm text-foam">
+        <label className="block text-base text-ink">
           Adres
           <input
             className={field}
@@ -111,7 +111,7 @@ export default function CafeEditor({
         </label>
 
         <div>
-          <label className="block text-sm text-foam">
+          <label className="block text-base text-ink">
             Plek op de kaart
             <input
               className={field}
@@ -120,7 +120,7 @@ export default function CafeEditor({
               placeholder="52.3745, 4.8990"
             />
           </label>
-          <p className="mt-1.5 text-sm leading-snug text-muted">
+          <p className="mt-1.5 text-base leading-snug text-muted">
             Houd in Google Maps de kroeg ingedrukt en kopieer de twee getallen.
           </p>
           {me && (
@@ -129,7 +129,7 @@ export default function CafeEditor({
               onClick={() =>
                 setPlace(`${me.lat.toFixed(6)}, ${me.lon.toFixed(6)}`)
               }
-              className="mt-2 min-h-11 rounded-md border border-edge px-3 text-sm text-foam"
+              className="mt-2 min-h-11 rounded-full border-2 border-ink px-4 text-base text-ink"
             >
               Ik sta er nu voor
             </button>
@@ -137,7 +137,7 @@ export default function CafeEditor({
         </div>
 
         <fieldset>
-          <label className="flex min-h-11 items-center gap-3 text-foam">
+          <label className="flex min-h-11 items-center gap-3 text-ink">
             <input
               type="checkbox"
               checked={hoursKnown}
@@ -145,7 +145,7 @@ export default function CafeEditor({
                 setHoursKnown(e.target.checked);
                 setHoursTouched(true);
               }}
-              className="h-5 w-5 accent-amber"
+              className="h-5 w-5 accent-ink"
             />
             Openingstijden bekend
           </label>
@@ -153,7 +153,7 @@ export default function CafeEditor({
             week.map((d, i) => (
               <div
                 key={DAY_NAMES[i]}
-                className="flex min-h-12 items-center gap-2 text-sm text-foam"
+                className="flex min-h-12 items-center gap-2 text-base text-ink"
               >
                 <label className="flex flex-1 items-center gap-3">
                   <input
@@ -166,7 +166,7 @@ export default function CafeEditor({
                       )
                     }
                     aria-label={`${DAY_NAMES[i]} open`}
-                    className="h-5 w-5 accent-amber"
+                    className="h-5 w-5 accent-ink"
                   />
                   <span aria-hidden>{DAY_NAMES[i].slice(0, 2)}</span>
                 </label>
@@ -178,7 +178,7 @@ export default function CafeEditor({
                       aria-label={`${DAY_NAMES[i]} open vanaf`}
                       value={d.from}
                       onChange={(e) => setDay(i, { ...d, from: e.target.value })}
-                      className="rounded-md border border-edge bg-ink px-2 py-1.5"
+                      className="rounded-md border border-line bg-paper px-2 py-1.5"
                     />
                     tot
                     <input
@@ -187,7 +187,7 @@ export default function CafeEditor({
                       aria-label={`${DAY_NAMES[i]} open tot`}
                       value={d.to}
                       onChange={(e) => setDay(i, { ...d, to: e.target.value })}
-                      className="rounded-md border border-edge bg-ink px-2 py-1.5"
+                      className="rounded-md border border-line bg-paper px-2 py-1.5"
                     />
                   </>
                 ) : (
@@ -197,7 +197,7 @@ export default function CafeEditor({
             ))}
         </fieldset>
 
-        <label className="block text-sm text-foam">
+        <label className="block text-base text-ink">
           Notitie
           <textarea
             className={field}
@@ -209,13 +209,13 @@ export default function CafeEditor({
         </label>
       </div>
 
-      <footer className="border-t border-edge px-5 py-3">
+      <footer className="border-t border-line px-6 py-3">
         {error && (
-          <p role="alert" className="mb-2 text-sm text-shut">
+          <p role="alert" className="mb-2 text-base text-shut">
             {error}
           </p>
         )}
-        <button className="min-h-12 w-full rounded-md bg-tap px-4 font-semibold text-foam">
+        <button className="min-h-12 w-full rounded-full bg-ink px-4 font-bold text-paper">
           {cafe ? "Bewaar" : "Voeg toe"}
         </button>
       </footer>

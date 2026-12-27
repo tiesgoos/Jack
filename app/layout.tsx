@@ -3,20 +3,10 @@ import localFont from "next/font/local";
 import { SPLASH } from "@/lib/splash";
 import "./globals.css";
 
-const oleo = localFont({
-  src: "./fonts/oleo-script-swash-caps.woff2",
-  variable: "--font-oleo",
-  weight: "700",
-});
-const familjen = localFont({
-  src: "./fonts/familjen-grotesk.woff2",
-  variable: "--font-familjen",
+const archivo = localFont({
+  src: "./fonts/archivo-smal.woff2",
+  variable: "--font-archivo",
   weight: "400 700",
-});
-const fell = localFont({
-  src: "./fonts/im-fell-dw-pica.woff2",
-  variable: "--font-fell",
-  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -27,7 +17,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: "Bruine Kroegen",
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
     startupImage: SPLASH.map(([w, h, ratio]) => ({
       url: `/splash/${w}x${h}@${ratio}.png`,
       media: `(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${ratio}) and (orientation: portrait)`,
@@ -42,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2b1810",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -56,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="nl" className={`${oleo.variable} ${familjen.variable} ${fell.variable}`}>
+    <html lang="nl" className={archivo.variable}>
       <body>{children}</body>
     </html>
   );

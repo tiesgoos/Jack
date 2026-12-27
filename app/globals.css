@@ -2,99 +2,90 @@
 @import "leaflet/dist/leaflet.css";
 
 @theme {
-  /* Hout, messing, perkament en sepia-inkt; rood is voor de naald en de hoofdknop */
-  --color-ink: #2b1810;
-  --color-panel: #382115;
-  --color-panel-2: #492d1d;
-  --color-edge: #684630;
-  --color-amber: #e3ac4e;
-  --color-amber-dim: #b98537;
-  --color-foam: #fbf1dc;
-  --color-muted: #cdb49a;
-  --color-open: #93cf85;
-  --color-shut: #f39a83;
-  --color-parchment: #ecd9a8;
-  --color-sepia: #3b2314;
-  --color-tap: #b3301f;
-  --font-display: var(--font-oleo), Georgia, serif;
-  --font-antique: var(--font-fell), Georgia, serif;
+  /* Wit, bruin en biergeel. Meer kleuren zijn er niet, op open en dicht na. */
+  --color-paper: #ffffff;
+  --color-ink: #3b1c0c;
+  --color-muted: #75594b;
+  --color-soft: #f7f1eb;
+  --color-line: #ebe0d7;
+  --color-beer: #ffc52e;
+  --color-open: #1a7a45;
+  --color-shut: #b02d18;
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html,
 body {
   height: 100%;
-  background: var(--color-ink);
-  color: var(--color-foam);
+  background: var(--color-paper);
+  color: var(--color-ink);
   overscroll-behavior: none;
 }
 
 body {
-  font-family: var(--font-familjen), system-ui, sans-serif;
+  font-family: var(--font-archivo), "Arial Narrow", system-ui, sans-serif;
+  font-size: 1.125rem;
   -webkit-tap-highlight-color: transparent;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-amber);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
 
-/* Lambrisering: smalle houten planken achter het kompas */
-.planks {
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.28) 0 1px,
-    rgba(255, 226, 180, 0.045) 1px 3px,
-    transparent 3px 58px
-  );
-  background-position: center;
-}
-
-/* Het kompas past zich aan de ruimte aan die op het scherm overblijft */
+/* De pijl past zich aan de ruimte aan die op het scherm overblijft */
 .compass-box {
   container-type: size;
 }
 
-.compass {
-  border-radius: 999px;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5);
+/* Loop je de goede kant op, dan kleurt het hele scherm geel */
+.stage {
+  transition: background-color 450ms ease;
 }
 
-.compass-layer {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
+.stage .arrow {
+  color: var(--color-beer);
+  transition: color 450ms ease;
 }
 
-.needle {
-  filter: drop-shadow(0 2px 2px rgba(40, 20, 5, 0.45));
+.stage--aligned {
+  background-color: var(--color-beer);
 }
 
-/* Donkere kaarttegels passend bij de rest */
+.stage--aligned .arrow {
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .stage .arrow {
+    transition: none;
+  }
+}
+
 .leaflet-container {
-  background: var(--color-ink);
+  background: var(--color-soft);
   font: inherit;
 }
 
 .leaflet-control-attribution {
-  background: rgba(43, 24, 16, 0.8) !important;
+  background: rgba(255, 255, 255, 0.85) !important;
   color: var(--color-muted) !important;
   font-size: 10px !important;
 }
 
 .leaflet-control-attribution a {
-  color: var(--color-amber) !important;
+  color: var(--color-ink) !important;
 }
 
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background: var(--color-panel-2);
-  color: var(--color-foam);
-  border: 1px solid var(--color-edge);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 6px 24px rgba(59, 28, 12, 0.18);
 }
 
 .leaflet-popup-content {
@@ -107,32 +98,30 @@ body {
 }
 
 .pin {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 22px;
+  height: 22px;
+  margin: 4px;
   border-radius: 999px;
-  border: 3px solid var(--color-muted);
-  background: var(--color-parchment);
-  color: var(--color-sepia);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+  border: 3px solid var(--color-paper);
+  background: #a89487;
+  box-shadow: 0 1px 4px rgba(59, 28, 12, 0.35);
 }
 
 .pin--open {
-  border-color: #3f9a5f;
+  background: var(--color-ink);
 }
 
 .pin--target {
-  border-color: var(--color-tap);
-  background: var(--color-tap);
-  color: var(--color-parchment);
-  transform: scale(1.25);
+  background: var(--color-beer);
+  border-color: var(--color-ink);
+  transform: scale(1.5);
 }
 
 .pin--me {
   width: 16px;
   height: 16px;
-  border: 2px solid var(--color-foam);
+  margin: 0;
+  border: 2px solid var(--color-paper);
   background: #4ea1ff;
   box-shadow: 0 0 0 4px rgba(78, 161, 255, 0.25);
 }
@@ -145,16 +134,7 @@ body {
   scrollbar-width: none;
 }
 
-/*
- * De tegels van OpenStreetMap zijn licht; omkeren geeft een donkere kaart die
- * bij de rest past. De hue-rotate zet het water weer blauw in plaats van oranje.
- */
-.tiles-dark {
-  filter: invert(1) hue-rotate(185deg) brightness(0.92) contrast(0.92)
-    saturate(0.7);
-}
-
-/* De donkergrijze tegels van Esri een tint warmer, zodat ze bij het hout horen. */
-.tiles-warm {
-  filter: sepia(0.55) saturate(1.25) brightness(1.15);
+/* Kaarttegels rustig houden, zodat de stippen opvallen */
+.tiles-quiet {
+  filter: grayscale(1) sepia(0.18) contrast(0.92) brightness(1.04);
 }

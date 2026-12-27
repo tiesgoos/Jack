@@ -9,16 +9,13 @@ import { formatDistance, walkingMinutes } from "@/lib/geo";
 
 const AMSTERDAM: [number, number] = [52.3702, 4.8952];
 
-const GLASS =
-  '<svg viewBox="0 0 16 18" width="13" height="15" fill="currentColor"><path d="M2 6h12l-1.6 12H3.6z"/><path d="M1 5a3 3 0 0 1 4-3.5 3.6 3.6 0 0 1 6 0A3 3 0 0 1 15 5z" opacity=".55"/></svg>';
-
 function pinIcon(open: boolean | null, isTarget: boolean) {
   const cls = ["pin", open ? "pin--open" : "", isTarget ? "pin--target" : ""]
     .filter(Boolean)
     .join(" ");
   return L.divIcon({
     className: "",
-    html: `<div class="${cls}">${GLASS}</div>`,
+    html: `<div class="${cls}"></div>`,
     iconSize: [30, 30],
     iconAnchor: [15, 15],
     popupAnchor: [0, -16],
@@ -62,19 +59,19 @@ function FixSize() {
  * REQUIRED" eroverheen, en wel met een nette HTTP 200, dus Leaflet merkt
  * er niets van en een foutterugval slaat nooit aan.
  *
- * Esri's Dark Gray is de standaard: al donker, past bij de rest. Hij houdt
+ * Esri's Light Gray is de standaard: rustig, past bij de rest. Hij houdt
  * alleen op bij zoom 16, dus daarboven schaalt Leaflet de tegels van zoom 16
- * op (maxNativeZoom). Valt Esri uit, dan de gewone OSM-tegels, die licht zijn
- * en met een CSS-filter donker worden gemaakt.
+ * op (maxNativeZoom). Valt Esri uit, dan de gewone OSM-tegels, met een
+ * CSS-filter grijs gemaakt.
  */
 const BASEMAPS = {
   esri: {
-    url: "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+    url: "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
     attribution: "Tegels &copy; Esri, HERE, Garmin, &copy; OpenStreetMap-bijdragers",
     maxZoom: 19,
     maxNativeZoom: 16,
     subdomains: "abc",
-    className: "tiles-warm",
+    className: "tiles-quiet",
   },
   osm: {
     url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -83,7 +80,7 @@ const BASEMAPS = {
     maxZoom: 19,
     maxNativeZoom: 19,
     subdomains: "abc",
-    className: "tiles-dark",
+    className: "tiles-quiet",
   },
 } as const;
 
@@ -172,16 +169,16 @@ export default function MapView({
             eventHandlers={{ click: () => onSelect(c.id) }}
           >
             <Popup>
-              <strong className="block text-[15px] text-foam">
+              <strong className="block text-lg text-ink">
                 {c.name}
               </strong>
               {c.address && (
-                <span className="block text-[12px] text-muted">
+                <span className="block text-base text-muted">
                   {c.address}
                 </span>
               )}
               <span
-                className="mt-1.5 block text-[12px]"
+                className="mt-1.5 block text-base"
                 style={{
                   color: hours.open
                     ? "var(--color-open)"
@@ -193,18 +190,18 @@ export default function MapView({
                 {hours.label}
               </span>
               {c.beerPrice != null && (
-                <span className="block text-[12px] text-amber">
+                <span className="block text-base text-ink">
                   Bier € {c.beerPrice.toFixed(2)}
                 </span>
               )}
               {me && (
-                <span className="block text-[12px] text-muted">
+                <span className="block text-base text-muted">
                   {formatDistance(c.distance)}, {walkingMinutes(c.distance)} min
                   lopen
                 </span>
               )}
               <a
-                className="mt-2 inline-block text-[12px] font-medium text-amber underline"
+                className="mt-2 inline-block text-base font-medium text-ink underline"
                 href={`https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}`}
                 target="_blank"
                 rel="noreferrer"

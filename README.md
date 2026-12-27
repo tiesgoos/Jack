@@ -109,7 +109,7 @@ app/
   api/cafes/route.ts  live Overpass-fetch met terugval op de snapshot
 components/
   App.tsx             de hele app-state: tabs, doel, filters
-  Compass.tsx         het antieke kompas in SVG
+  Compass.tsx         de pijl naar de kroeg
   MapView.tsx         Leaflet-kaart (alleen client-side)
   CafeList.tsx        lijst op afstand
   CafeSheet.tsx       detailscherm met weekoverzicht en prijs
@@ -120,6 +120,7 @@ lib/
   geo.ts              afstand, peiling, kompasrichting
   hours.ts            open/dicht uit een OSM opening_hours-expressie
   useGeo.ts           geolocatie- en kompas-hooks
+  useSpring.ts        verende beweging voor pijl en afstand
   cafes.ts            OSM-gegevens samenvoegen met je curatie
   edits.ts            eigen aanpassingen en eigen kroegen
   usePwa.ts           service worker en installeren
@@ -136,13 +137,12 @@ scripts/
 iOS vraagt expliciet toestemming voor de bewegingssensor, en alleen na een tik —
 vandaar de knop "Zet het kompas aan". Android levert de richting via
 `deviceorientationabsolute`. Heeft een apparaat geen kompas (laptop), dan houdt
-de app het noorden boven en draait alleen de naald. Op de kaart zie je dan nog
+de app het noorden boven en draait alleen de pijl. Op de kaart zie je dan nog
 steeds waar je heen moet.
 
 ## Bronvermelding
 
-Lettertypen Oleo Script Swash Caps, IM Fell DW Pica en Familjen Grotesk, onder de
-licenties in `app/fonts`.
+Lettertype Archivo (smalle variant), onder de licentie in `app/fonts`.
 
 Kroeggegevens © OpenStreetMap-bijdragers, [ODbL](https://www.openstreetmap.org/copyright).
 Kaarttegels van Esri, met OpenStreetMap als terugval.

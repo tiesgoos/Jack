@@ -92,18 +92,18 @@ export default function Curator({
   }
 
   return (
-    <div className="absolute inset-0 z-[1300] flex flex-col bg-ink">
-      <header className="border-b border-edge px-5 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
+    <div className="absolute inset-0 z-[1300] flex flex-col bg-paper">
+      <header className="border-b border-line px-6 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-display text-2xl text-foam">Jouw kroegen</h2>
+          <h2 className="font-bold tracking-tight text-2xl text-ink">Jouw kroegen</h2>
           <button
             onClick={onClose}
-            className="min-h-11 rounded-md bg-parchment px-4 text-sm font-semibold text-sepia"
+            className="min-h-11 rounded-full bg-ink px-4 text-base font-bold text-paper"
           >
             Klaar
           </button>
         </div>
-        <p className="mt-1 text-sm leading-snug text-muted">
+        <p className="mt-1 text-base leading-snug text-muted">
           Vink aan wat écht een bruine kroeg is, of tik op een naam om hem aan te
           passen.
         </p>
@@ -112,11 +112,11 @@ export default function Curator({
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Zoek op naam of straat"
-            className="min-w-0 flex-1 rounded-lg border border-edge bg-panel px-3 py-2 text-base text-foam placeholder:text-muted/70 outline-none focus:border-amber-dim"
+            className="min-w-0 flex-1 rounded-lg border border-line bg-paper px-3 py-2 text-base text-ink placeholder:text-muted outline-none focus:border-ink"
           />
           <button
             onClick={() => setOnlyPicked((v) => !v)}
-            className="min-h-11 shrink-0 rounded-md border border-edge px-3 text-sm text-foam"
+            className="min-h-11 shrink-0 rounded-full border-2 border-ink px-4 text-base text-ink"
           >
             {onlyPicked ? "Toon alles" : `Toon mijn ${selected.size}`}
           </button>
@@ -125,13 +125,13 @@ export default function Curator({
 
       <div className="flex-1 overflow-y-auto no-scrollbar">
         {!list.length && (
-          <p className="px-5 py-8 text-center text-muted">
+          <p className="px-6 py-8 text-center text-muted">
             {onlyPicked
               ? "Niet gevonden in jouw kroegen. Kies Toon alles om verder te zoeken."
               : "Niet gevonden. Voeg de kroeg hieronder zelf toe."}
           </p>
         )}
-        <ul className="divide-y divide-edge/60">
+        <ul className="divide-y divide-line">
           {list.map((c) => {
             const on = selected.has(c.id);
             return (
@@ -143,15 +143,15 @@ export default function Curator({
                       checked={on}
                       onChange={(e) => onToggle(c.id, e.target.checked)}
                       aria-label={`${c.name} in de lijst`}
-                      className="h-5 w-5 accent-amber"
+                      className="h-5 w-5 accent-ink"
                     />
                   </label>
                   <button
                     onClick={() => onEdit(c.id)}
                     className="min-w-0 flex-1 py-3 pr-5 text-left"
                   >
-                    <span className="block truncate text-foam">{c.name}</span>
-                    <span className="block truncate text-sm text-muted">
+                    <span className="block truncate text-ink">{c.name}</span>
+                    <span className="block truncate text-base text-muted">
                       {c.address ?? "Adres onbekend"}
                       {c.openingHours ? "" : ", tijden onbekend"}
                     </span>
@@ -163,15 +163,15 @@ export default function Curator({
         </ul>
       </div>
 
-      <footer className="border-t border-edge px-5 pb-3 pt-3">
+      <footer className="border-t border-line px-6 pb-3 pt-3">
         <button
           onClick={onAdd}
-          className="min-h-12 w-full rounded-md bg-parchment px-4 font-semibold text-sepia"
+          className="min-h-12 w-full rounded-full bg-ink px-4 font-bold text-paper"
         >
           Kroeg toevoegen
         </button>
         {changed && (
-          <details className="mt-1 text-sm text-foam">
+          <details className="mt-1 text-base text-ink">
             <summary className="flex min-h-11 cursor-pointer items-center underline underline-offset-4">
               Bewaar voor iedereen
             </summary>
@@ -190,7 +190,7 @@ export default function Curator({
                   .then(() => setCopied(true))
                   .catch(() => {});
               }}
-              className="mt-2 grid min-h-12 place-items-center rounded-md bg-tap px-4 font-semibold text-foam"
+              className="mt-2 grid min-h-12 place-items-center rounded-full border-2 border-ink px-4 font-bold"
             >
               {copied ? "Gekopieerd, open GitHub opnieuw" : "Kopieer en open GitHub"}
             </a>

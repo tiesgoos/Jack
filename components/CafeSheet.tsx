@@ -37,18 +37,18 @@ export default function CafeSheet({
       <button
         aria-label="Sluiten"
         onClick={onClose}
-        className="absolute inset-0 bg-black/60 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-ink/40"
       />
-      <div className="relative max-h-[78%] w-full overflow-y-auto rounded-t-2xl border-t border-edge bg-panel pb-[max(1.5rem,env(safe-area-inset-bottom))] no-scrollbar">
-        <div className="sticky top-0 bg-panel/95 px-5 pb-3 pt-3 backdrop-blur">
-          <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-edge" />
+      <div className="relative max-h-[78%] w-full overflow-y-auto rounded-t-3xl bg-paper pb-[max(1.5rem,env(safe-area-inset-bottom))] no-scrollbar">
+        <div className="sticky top-0 bg-paper/95 px-6 pb-3 pt-3 backdrop-blur">
+          <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-line" />
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h2 className="font-display text-3xl leading-tight text-foam">
+              <h2 className="font-bold tracking-tight text-4xl leading-none text-ink">
                 {cafe.name}
               </h2>
               {cafe.address && (
-                <p className="text-sm text-muted">
+                <p className="text-base text-muted">
                   {cafe.address}
                   {cafe.postcode ? `, ${cafe.postcode}` : ""}
                 </p>
@@ -56,15 +56,15 @@ export default function CafeSheet({
             </div>
             <button
               onClick={onClose}
-              className="min-h-11 shrink-0 rounded-md border border-edge px-3 text-sm text-foam"
+              className="min-h-11 shrink-0 rounded-full border-2 border-ink px-4 text-base text-ink"
             >
               Sluit
             </button>
           </div>
         </div>
 
-        <div className="space-y-5 px-5">
-          <div className="flex flex-wrap gap-2">
+        <div className="space-y-5 px-6">
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
             <Badge
               tone={hours.open ? "open" : hours.known ? "shut" : "neutral"}
               label={hours.label}
@@ -82,18 +82,18 @@ export default function CafeSheet({
           </div>
 
           {cafe.note && (
-            <p className="rounded-lg border border-edge bg-panel-2 px-3.5 py-3 text-sm leading-relaxed text-foam/90">
+            <p className="rounded-xl bg-soft px-3.5 py-3 text-base leading-relaxed text-ink">
               {cafe.note}
             </p>
           )}
 
           <section>
-            <h3 className="mb-2 text-sm font-semibold text-foam">
+            <h3 className="mb-2 text-base font-bold text-ink">
               Bierprijs
             </h3>
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5 rounded-lg border border-edge bg-panel-2 px-3 py-2">
-                <span className="text-amber">€</span>
+              <div className="flex items-center gap-1.5 rounded-xl bg-soft px-3 py-2">
+                <span className="text-ink">€</span>
                 <input
                   type="number"
                   inputMode="decimal"
@@ -107,10 +107,10 @@ export default function CafeSheet({
                       e.target.value === "" ? null : Number(e.target.value)
                     )
                   }
-                  className="w-20 bg-transparent text-lg tabular-nums text-foam outline-none"
+                  className="w-20 bg-transparent text-lg tabular-nums text-ink outline-none"
                 />
               </div>
-              <p className="flex-1 text-xs leading-relaxed text-muted">
+              <p className="flex-1 text-base leading-relaxed text-muted">
                 Prijs van een vaasje. Vul je hem in, dan blijft hij op deze
                 telefoon staan.
               </p>
@@ -119,23 +119,23 @@ export default function CafeSheet({
 
           {hours.week.length > 0 && (
             <section>
-              <h3 className="mb-2 text-sm font-semibold text-foam">
+              <h3 className="mb-2 text-base font-bold text-ink">
                 Openingstijden
               </h3>
-              <dl className="overflow-hidden rounded-lg border border-edge">
+              <dl>
                 {hours.week.map((d, i) => (
                   <div
                     key={d.day}
-                    className={`flex justify-between px-3.5 py-2 text-sm ${
-                      i === today ? "bg-panel-2 text-foam" : "text-muted"
+                    className={`flex justify-between border-b border-line py-2 text-base ${
+                      i === today ? "font-bold" : "text-muted"
                     }`}
                   >
-                    <dt className={i === today ? "font-medium" : ""}>{d.day}</dt>
+                    <dt>{d.day}</dt>
                     <dd className="tabular-nums">{d.hours}</dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-1.5 text-[11px] text-muted">
+              <p className="mt-1.5 text-sm text-muted">
                 Uit OpenStreetMap. Bel even als het erop aankomt.
               </p>
             </section>
@@ -146,7 +146,7 @@ export default function CafeSheet({
               href={`https://www.google.com/maps/dir/?api=1&destination=${cafe.lat},${cafe.lon}`}
               target="_blank"
               rel="noreferrer"
-              className="flex-1 rounded-md bg-tap px-4 py-3 text-center font-semibold text-foam"
+              className="flex-1 rounded-full bg-ink px-4 py-3 text-center font-bold text-paper"
             >
               Route erheen
             </a>
@@ -155,7 +155,7 @@ export default function CafeSheet({
                 href={cafe.website}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-lg border border-edge px-4 py-3 text-center text-sm text-foam"
+                className="rounded-full border-2 border-ink px-4 py-3 text-center text-base text-ink"
               >
                 Site
               </a>
@@ -163,23 +163,23 @@ export default function CafeSheet({
             {cafe.phone && (
               <a
                 href={`tel:${cafe.phone.replace(/\s/g, "")}`}
-                className="rounded-lg border border-edge px-4 py-3 text-center text-sm text-foam"
+                className="rounded-full border-2 border-ink px-4 py-3 text-center text-base text-ink"
               >
                 Bel
               </a>
             )}
           </div>
 
-          <div className="flex gap-5 border-t border-edge pt-2">
+          <div className="flex gap-5 border-t border-line pt-2">
             <button
               onClick={() => onEdit(cafe.id)}
-              className="min-h-11 text-sm text-foam underline underline-offset-4"
+              className="min-h-11 text-base text-ink underline underline-offset-4"
             >
               Kroeg aanpassen
             </button>
             <button
               onClick={() => onRemove(cafe.id)}
-              className="min-h-11 text-sm text-shut underline underline-offset-4"
+              className="min-h-11 text-base text-shut underline underline-offset-4"
             >
               Haal uit de lijst
             </button>
@@ -199,16 +199,9 @@ function Badge({
 }) {
   const color =
     tone === "open"
-      ? "var(--color-open)"
+      ? "text-open font-bold"
       : tone === "shut"
-        ? "var(--color-shut)"
-        : "var(--color-muted)";
-  return (
-    <span
-      className="rounded-full border px-2.5 py-1 text-xs"
-      style={{ borderColor: color, color }}
-    >
-      {label}
-    </span>
-  );
+        ? "text-shut font-bold"
+        : "";
+  return <span className={color}>{label}</span>;
 }

@@ -7,13 +7,13 @@ export default function InstallHint() {
   if (!mode) return null;
 
   return (
-    <div className="flex items-center gap-3 border-t border-edge bg-panel py-2 pl-5 pr-2 text-sm text-foam">
+    <div className="flex items-center gap-3 border-t border-line bg-paper py-2 pl-5 pr-2 text-base text-ink">
       {mode === "prompt" ? (
         <>
           <p className="flex-1">Altijd een kroeg op zak?</p>
           <button
             onClick={install}
-            className="min-h-11 rounded-md bg-parchment px-4 font-semibold text-sepia"
+            className="min-h-11 rounded-full bg-ink px-4 font-bold text-paper"
           >
             Zet op beginscherm
           </button>

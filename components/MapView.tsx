@@ -9,16 +9,19 @@ import { formatDistance, walkingMinutes } from "@/lib/geo";
 
 const AMSTERDAM: [number, number] = [52.3702, 4.8952];
 
+const GLASS =
+  '<svg viewBox="0 0 16 18" width="13" height="15" fill="currentColor"><path d="M2 6h12l-1.6 12H3.6z"/><path d="M1 5a3 3 0 0 1 4-3.5 3.6 3.6 0 0 1 6 0A3 3 0 0 1 15 5z" opacity=".55"/></svg>';
+
 function pinIcon(open: boolean | null, isTarget: boolean) {
   const cls = ["pin", open ? "pin--open" : "", isTarget ? "pin--target" : ""]
     .filter(Boolean)
     .join(" ");
   return L.divIcon({
     className: "",
-    html: `<div class="${cls}">🍺</div>`,
-    iconSize: [26, 26],
-    iconAnchor: [13, 13],
-    popupAnchor: [0, -14],
+    html: `<div class="${cls}">${GLASS}</div>`,
+    iconSize: [30, 30],
+    iconAnchor: [15, 15],
+    popupAnchor: [0, -16],
   });
 }
 
@@ -71,7 +74,7 @@ const BASEMAPS = {
     maxZoom: 19,
     maxNativeZoom: 16,
     subdomains: "abc",
-    className: "",
+    className: "tiles-warm",
   },
   osm: {
     url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -169,11 +172,11 @@ export default function MapView({
             eventHandlers={{ click: () => onSelect(c.id) }}
           >
             <Popup>
-              <strong className="block text-[15px] text-[#f2e4cd]">
+              <strong className="block text-[15px] text-foam">
                 {c.name}
               </strong>
               {c.address && (
-                <span className="block text-[12px] text-[#9b8a7c]">
+                <span className="block text-[12px] text-muted">
                   {c.address}
                 </span>
               )}
@@ -181,32 +184,32 @@ export default function MapView({
                 className="mt-1.5 block text-[12px]"
                 style={{
                   color: hours.open
-                    ? "#6fbf73"
+                    ? "var(--color-open)"
                     : hours.known
-                      ? "#b4564f"
-                      : "#9b8a7c",
+                      ? "var(--color-shut)"
+                      : "var(--color-muted)",
                 }}
               >
                 {hours.label}
               </span>
               {c.beerPrice != null && (
-                <span className="block text-[12px] text-[#e8a33d]">
+                <span className="block text-[12px] text-amber">
                   Bier € {c.beerPrice.toFixed(2)}
                 </span>
               )}
               {me && (
-                <span className="block text-[12px] text-[#9b8a7c]">
-                  {formatDistance(c.distance)} · {walkingMinutes(c.distance)} min
+                <span className="block text-[12px] text-muted">
+                  {formatDistance(c.distance)}, {walkingMinutes(c.distance)} min
                   lopen
                 </span>
               )}
               <a
-                className="mt-2 inline-block text-[12px] font-medium text-[#e8a33d] underline"
+                className="mt-2 inline-block text-[12px] font-medium text-amber underline"
                 href={`https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}`}
                 target="_blank"
                 rel="noreferrer"
               >
-                Route →
+                Route erheen
               </a>
             </Popup>
           </Marker>

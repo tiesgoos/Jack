@@ -14,7 +14,17 @@ export type OsmCafe = {
   realAle: boolean;
 };
 
-export type CuratedEntry = {
+/** Wat je zelf aan een kroeg kunt aanpassen; gaat boven OpenStreetMap. */
+export type CafeEdit = {
+  name?: string;
+  lat?: number;
+  lon?: number;
+  address?: string | null;
+  openingHours?: string | null;
+  note?: string;
+};
+
+export type CuratedEntry = CafeEdit & {
   id: string;
   name: string;
   brown: boolean;
@@ -26,6 +36,8 @@ export type Cafe = OsmCafe & {
   brown: boolean;
   beerPrice: number | null;
   note: string;
+  /** Aanpassingen uit curated.json, nodig om ze weer te kunnen exporteren. */
+  own?: CafeEdit;
 };
 
 export type CafeWithDistance = Cafe & {

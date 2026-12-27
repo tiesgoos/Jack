@@ -1,7 +1,14 @@
 {
-  "$schema": "Handmatige curatie. brown=true -> staat op de kaart. beerPrice = prijs van een klein fluitje/vaasje in euro, handmatig ingevuld.",
-  "updatedAt": "2026-12-15",
+  "$schema": "Handmatige curatie. brown=true: staat op de kaart. beerPrice: prijs van een vaasje in euro. Optioneel per kroeg: address, openingHours (OSM-notatie), lat en lon; die gaan boven OpenStreetMap. Een id dat met eigen/ begint is een zelf toegevoegde kroeg.",
+  "updatedAt": "2026-12-27",
   "cafes": [
+    {
+      "id": "node/1739766984",
+      "name": "'t Mandje",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
     {
       "id": "node/391800517",
       "name": "'t Sluisje",
@@ -12,6 +19,97 @@
     {
       "id": "node/1447362298",
       "name": "'t Smalle",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/1552005219",
+      "name": "Arendsnest",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2743482771",
+      "name": "Bar Guzzo",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/538534998",
+      "name": "Brandon",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2348208248",
+      "name": "Cafe Biljart Gijs de Rooy",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/264588720",
+      "name": "Cafe Eik en Linde",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/10120366020",
+      "name": "Cafe Hegeraad",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/441164919",
+      "name": "Cafe het Molentje",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/440009810",
+      "name": "Cafe Koosje",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/538535045",
+      "name": "Cafe Van Zuylen",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/936532412",
+      "name": "Cafe Welling",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/5827479096",
+      "name": "Café 't Binnepretje",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/4430922272",
+      "name": "Café 't Blauwhooft",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/4997831356",
+      "name": "Café 't Hooischip",
       "brown": true,
       "beerPrice": null,
       "note": ""
@@ -31,8 +129,22 @@
       "note": ""
     },
     {
+      "id": "node/2722211669",
+      "name": "Café 't Spui-tje",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
       "id": "node/251165506",
       "name": "Café Bern",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2817534519",
+      "name": "Café Biljart Van Wou",
       "brown": true,
       "beerPrice": null,
       "note": ""
@@ -45,8 +157,50 @@
       "note": ""
     },
     {
+      "id": "node/1083668064",
+      "name": "Café de Doelen",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
       "id": "node/5810991753",
       "name": "Café de Dokter",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/5804924773",
+      "name": "Café de Fluiter",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/4997957596",
+      "name": "Café de Gaeper",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/1356159784",
+      "name": "Café De Jonge Wees",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2826856500",
+      "name": "Café de nieuwe stek",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/1223057292",
+      "name": "Café de Poort",
       "brown": true,
       "beerPrice": null,
       "note": ""
@@ -66,15 +220,15 @@
       "note": ""
     },
     {
-      "id": "node/264588720",
-      "name": "Cafe Eik en Linde",
+      "id": "node/9036344602",
+      "name": "Café Fonteyn",
       "brown": true,
       "beerPrice": null,
       "note": ""
     },
     {
-      "id": "node/10120366020",
-      "name": "Cafe Hegeraad",
+      "id": "node/257458848",
+      "name": "Café Hermes",
       "brown": true,
       "beerPrice": null,
       "note": ""
@@ -108,6 +262,34 @@
       "note": ""
     },
     {
+      "id": "node/527528305",
+      "name": "Café Krull",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2725878717",
+      "name": "Café Langereis",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/500841757",
+      "name": "Café Lowietje",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/12736760118",
+      "name": "Café Nieuwland",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
       "id": "node/500841654",
       "name": "Café Nol",
       "brown": true,
@@ -136,20 +318,6 @@
       "note": ""
     },
     {
-      "id": "node/538535045",
-      "name": "Cafe Van Zuylen",
-      "brown": true,
-      "beerPrice": null,
-      "note": ""
-    },
-    {
-      "id": "node/936532412",
-      "name": "Cafe Welling",
-      "brown": true,
-      "beerPrice": null,
-      "note": ""
-    },
-    {
       "id": "node/5696710525",
       "name": "Chris",
       "brown": true,
@@ -166,6 +334,13 @@
     {
       "id": "node/2857695585",
       "name": "De Doffer",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/1886938082",
+      "name": "De Drie Fleschjes",
       "brown": true,
       "beerPrice": null,
       "note": ""
@@ -206,6 +381,13 @@
       "note": ""
     },
     {
+      "id": "node/9966699085",
+      "name": "De Linden",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
       "id": "node/261633545",
       "name": "De Magere Brug",
       "brown": true,
@@ -213,8 +395,22 @@
       "note": ""
     },
     {
+      "id": "node/1556508595",
+      "name": "De Nieuwe Lelie",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
       "id": "node/351416502",
       "name": "De Pels",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2724000770",
+      "name": "De Pilsener Club (De Engelse Reet)",
       "brown": true,
       "beerPrice": null,
       "note": ""
@@ -229,6 +425,83 @@
     {
       "id": "node/936467760",
       "name": "De Spuyt",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/4866728896",
+      "name": "De Stoof",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/850593997",
+      "name": "De Toog",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/5531817728",
+      "name": "Dijk 120",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2506658548",
+      "name": "Dopey's Elixer",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2505989199",
+      "name": "Eddy Bar",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/1578705863",
+      "name": "Elsa's",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/410212543",
+      "name": "Festina Lente",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/249327301",
+      "name": "Gambrinus",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/280477621",
+      "name": "Gruter",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/1083518288",
+      "name": "Hesp",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2720884494",
+      "name": "Het Bruine Paard",
       "brown": true,
       "beerPrice": null,
       "note": ""
@@ -256,7 +529,14 @@
     },
     {
       "id": "node/251127914",
-      "name": "In't Aepjen",
+      "name": "In 't Aepjen",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2737968037",
+      "name": "Le Patron",
       "brown": true,
       "beerPrice": null,
       "note": ""
@@ -271,6 +551,34 @@
     {
       "id": "node/1083518275",
       "name": "Oosterling",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/11873992791",
+      "name": "Oranjerie",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/2506027857",
+      "name": "Pilsvogel",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/1578742163",
+      "name": "Ruk en Pluk",
+      "brown": true,
+      "beerPrice": null,
+      "note": ""
+    },
+    {
+      "id": "node/1723227279",
+      "name": "Saarein",
       "brown": true,
       "beerPrice": null,
       "note": ""

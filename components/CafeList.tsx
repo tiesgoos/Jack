@@ -2,7 +2,7 @@
 
 import type { CafeWithDistance } from "@/lib/types";
 import { evaluateHours } from "@/lib/hours";
-import { compassPoint, formatDistance, walkingMinutes } from "@/lib/geo";
+import { formatDistance, walkingMinutes } from "@/lib/geo";
 
 export default function CafeList({
   cafes,
@@ -59,7 +59,7 @@ export default function CafeList({
                 </span>
                 <span className="mt-0.5 block truncate text-xs text-muted">
                   {hours.label}
-                  {c.address ? ` · ${c.address}` : ""}
+                  {c.address ? `, ${c.address}` : ""}
                 </span>
               </span>
               {hasPosition && (
@@ -68,7 +68,7 @@ export default function CafeList({
                     {formatDistance(c.distance)}
                   </span>
                   <span className="block text-[11px] text-muted">
-                    {compassPoint(c.bearing)} · {walkingMinutes(c.distance)} min
+                    {walkingMinutes(c.distance)} min lopen
                   </span>
                 </span>
               )}

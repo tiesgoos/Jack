@@ -1,14 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#120d0b"/>
-  <circle cx="256" cy="256" r="178" fill="none" stroke="#3a2b23" stroke-width="12"/>
-  <circle cx="256" cy="256" r="158" fill="none" stroke="#a9742a" stroke-width="4"/>
-  <g stroke="#6b5444" stroke-width="7" stroke-linecap="round">
-    <line x1="256" y1="92" x2="256" y2="124"/>
-    <line x1="420" y1="256" x2="388" y2="256"/>
-    <line x1="256" y1="420" x2="256" y2="388"/>
-    <line x1="92" y1="256" x2="124" y2="256"/>
+  <defs>
+    <linearGradient id="b" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#f6dd9c"/><stop offset=".25" stop-color="#c08d3e"/><stop offset=".45" stop-color="#f0cf86"/><stop offset=".62" stop-color="#8f6124"/><stop offset=".82" stop-color="#d9ab58"/><stop offset="1" stop-color="#6d4617"/></linearGradient>
+    <radialGradient id="p"><stop offset="0" stop-color="#f4e4b8"/><stop offset=".65" stop-color="#e8d09a"/><stop offset=".9" stop-color="#c99f61"/><stop offset="1" stop-color="#8a5a2a"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#2b1810"/>
+  <g transform="translate(256 256) scale(1.12) translate(-200 -200)">
+    <circle cx="200" cy="200" r="199" fill="url(#b)"/>
+    <circle cx="200" cy="200" r="165" fill="#2a170a"/>
+    <circle cx="200" cy="200" r="162" fill="url(#p)"/>
+    <g stroke="#3b2314" stroke-width="5"><path d="M200 52V76" transform="rotate(0 200 200)"/><path d="M200 52V66" transform="rotate(15 200 200)"/><path d="M200 52V66" transform="rotate(30 200 200)"/><path d="M200 52V66" transform="rotate(45 200 200)"/><path d="M200 52V66" transform="rotate(60 200 200)"/><path d="M200 52V66" transform="rotate(75 200 200)"/><path d="M200 52V76" transform="rotate(90 200 200)"/><path d="M200 52V66" transform="rotate(105 200 200)"/><path d="M200 52V66" transform="rotate(120 200 200)"/><path d="M200 52V66" transform="rotate(135 200 200)"/><path d="M200 52V66" transform="rotate(150 200 200)"/><path d="M200 52V66" transform="rotate(165 200 200)"/><path d="M200 52V76" transform="rotate(180 200 200)"/><path d="M200 52V66" transform="rotate(195 200 200)"/><path d="M200 52V66" transform="rotate(210 200 200)"/><path d="M200 52V66" transform="rotate(225 200 200)"/><path d="M200 52V66" transform="rotate(240 200 200)"/><path d="M200 52V66" transform="rotate(255 200 200)"/><path d="M200 52V76" transform="rotate(270 200 200)"/><path d="M200 52V66" transform="rotate(285 200 200)"/><path d="M200 52V66" transform="rotate(300 200 200)"/><path d="M200 52V66" transform="rotate(315 200 200)"/><path d="M200 52V66" transform="rotate(330 200 200)"/><path d="M200 52V66" transform="rotate(345 200 200)"/></g>
+    <g transform="rotate(45 200 200)" stroke="#3b2314" stroke-width="1.5"><path d="M200 200L189 189L200 116Z" fill="#f3e3bb"/><path d="M200 200L211 189L200 116Z" fill="#8a6236"/></g><g transform="rotate(135 200 200)" stroke="#3b2314" stroke-width="1.5"><path d="M200 200L189 189L200 116Z" fill="#f3e3bb"/><path d="M200 200L211 189L200 116Z" fill="#8a6236"/></g><g transform="rotate(225 200 200)" stroke="#3b2314" stroke-width="1.5"><path d="M200 200L189 189L200 116Z" fill="#f3e3bb"/><path d="M200 200L211 189L200 116Z" fill="#8a6236"/></g><g transform="rotate(315 200 200)" stroke="#3b2314" stroke-width="1.5"><path d="M200 200L189 189L200 116Z" fill="#f3e3bb"/><path d="M200 200L211 189L200 116Z" fill="#8a6236"/></g><g transform="rotate(0 200 200)" stroke="#3b2314" stroke-width="1.5"><path d="M200 200L184 184L200 88Z" fill="#f3e3bb"/><path d="M200 200L216 184L200 88Z" fill="#8a6236"/></g><g transform="rotate(90 200 200)" stroke="#3b2314" stroke-width="1.5"><path d="M200 200L184 184L200 88Z" fill="#f3e3bb"/><path d="M200 200L216 184L200 88Z" fill="#8a6236"/></g><g transform="rotate(180 200 200)" stroke="#3b2314" stroke-width="1.5"><path d="M200 200L184 184L200 88Z" fill="#f3e3bb"/><path d="M200 200L216 184L200 88Z" fill="#8a6236"/></g><g transform="rotate(270 200 200)" stroke="#3b2314" stroke-width="1.5"><path d="M200 200L184 184L200 88Z" fill="#f3e3bb"/><path d="M200 200L216 184L200 88Z" fill="#8a6236"/></g>
+    <g transform="rotate(32 200 200)">
+      <path d="M200 48L178 200L200 352Z" fill="#56616b"/><path d="M200 48L222 200L200 352Z" fill="#2c343b"/>
+      <path d="M200 48L184.5 155L200 150Z" fill="#c8402c"/><path d="M200 48L215.5 155L200 150Z" fill="#8f2317"/>
+      <circle cx="200" cy="200" r="20" fill="#5f3d15"/><circle cx="200" cy="198" r="17" fill="#dcb05f"/>
+    </g>
   </g>
-  <polygon points="256,110 286,268 256,246 226,268" fill="#e8a33d"/>
-  <polygon points="256,402 282,256 256,278 230,256" fill="#4a3a30"/>
-  <circle cx="256" cy="256" r="18" fill="#120d0b" stroke="#a9742a" stroke-width="6"/>
 </svg>

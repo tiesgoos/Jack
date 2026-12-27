@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import type { CafeWithDistance } from "@/lib/types";
 import { evaluateHours } from "@/lib/hours";
-import { compassPoint, formatDistance, walkingMinutes } from "@/lib/geo";
+import { formatDistance, walkingMinutes } from "@/lib/geo";
 
 const DAY_NOW = () => (new Date().getDay() + 6) % 7;
 
@@ -12,11 +12,15 @@ export default function CafeSheet({
   hasPosition,
   onClose,
   onPriceChange,
+  onEdit,
+  onRemove,
 }: {
   cafe: CafeWithDistance | null;
   hasPosition: boolean;
   onClose: () => void;
   onPriceChange: (id: string, price: number | null) => void;
+  onEdit: (id: string) => void;
+  onRemove: (id: string) => void;
 }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -40,7 +44,7 @@ export default function CafeSheet({
           <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-edge" />
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h2 className="font-display text-xl leading-tight text-foam">
+              <h2 className="font-display text-3xl leading-tight text-foam">
                 {cafe.name}
               </h2>
               {cafe.address && (
@@ -52,7 +56,7 @@ export default function CafeSheet({
             </div>
             <button
               onClick={onClose}
-              className="shrink-0 rounded-full border border-edge px-2.5 py-1 text-xs text-muted"
+              className="min-h-11 shrink-0 rounded-md border border-edge px-3 text-sm text-foam"
             >
               Sluit
             </button>
@@ -68,9 +72,9 @@ export default function CafeSheet({
             {hasPosition && (
               <Badge
                 tone="neutral"
-                label={`${formatDistance(cafe.distance)} · ${walkingMinutes(
+                label={`${formatDistance(cafe.distance)}, ${walkingMinutes(
                   cafe.distance
-                )} min · ${compassPoint(cafe.bearing)}`}
+                )} min lopen`}
               />
             )}
             {cafe.terrace && <Badge tone="neutral" label="Terras" />}
@@ -84,7 +88,7 @@ export default function CafeSheet({
           )}
 
           <section>
-            <h3 className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted">
+            <h3 className="mb-2 text-sm font-semibold text-foam">
               Bierprijs
             </h3>
             <div className="flex items-center gap-3">
@@ -95,7 +99,7 @@ export default function CafeSheet({
                   inputMode="decimal"
                   step="0.10"
                   min="0"
-                  placeholder="—"
+                  placeholder="4.00"
                   value={cafe.beerPrice ?? ""}
                   onChange={(e) =>
                     onPriceChange(
@@ -107,15 +111,15 @@ export default function CafeSheet({
                 />
               </div>
               <p className="flex-1 text-xs leading-relaxed text-muted">
-                Prijs van een vaasje. Zelf invullen — hier bestaat geen API voor.
-                Blijft op deze telefoon staan tot je hem exporteert.
+                Prijs van een vaasje. Vul je hem in, dan blijft hij op deze
+                telefoon staan.
               </p>
             </div>
           </section>
 
           {hours.week.length > 0 && (
             <section>
-              <h3 className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted">
+              <h3 className="mb-2 text-sm font-semibold text-foam">
                 Openingstijden
               </h3>
               <dl className="overflow-hidden rounded-lg border border-edge">
@@ -142,7 +146,7 @@ export default function CafeSheet({
               href={`https://www.google.com/maps/dir/?api=1&destination=${cafe.lat},${cafe.lon}`}
               target="_blank"
               rel="noreferrer"
-              className="flex-1 rounded-lg bg-amber px-4 py-3 text-center text-sm font-semibold text-ink"
+              className="flex-1 rounded-md bg-tap px-4 py-3 text-center font-semibold text-foam"
             >
               Route erheen
             </a>
@@ -164,6 +168,21 @@ export default function CafeSheet({
                 Bel
               </a>
             )}
+          </div>
+
+          <div className="flex gap-5 border-t border-edge pt-2">
+            <button
+              onClick={() => onEdit(cafe.id)}
+              className="min-h-11 text-sm text-foam underline underline-offset-4"
+            >
+              Kroeg aanpassen
+            </button>
+            <button
+              onClick={() => onRemove(cafe.id)}
+              className="min-h-11 text-sm text-shut underline underline-offset-4"
+            >
+              Haal uit de lijst
+            </button>
           </div>
         </div>
       </div>

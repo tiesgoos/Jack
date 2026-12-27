@@ -3,7 +3,7 @@ import OpeningHours from "opening_hours";
 export type HoursState = {
   known: boolean;
   open: boolean | null;
-  /** Vrije tekst, bv. "Open tot 01:00" of "Dicht — gaat om 16:00 open". */
+  /** Vrije tekst, bv. "Open tot 01:00" of "Dicht, gaat om 16:00 open". */
   label: string;
   /** Tekst per dag voor het detailpaneel. */
   week: { day: string; hours: string }[];
@@ -61,8 +61,8 @@ export function evaluateHours(expr: string | null, now = new Date()): HoursState
     } else {
       const sameDay = next.toDateString() === now.toDateString();
       label = sameDay
-        ? `Dicht — gaat om ${hhmm(next)} open`
-        : `Dicht — ${next.toLocaleDateString("nl-NL", {
+        ? `Dicht, gaat om ${hhmm(next)} open`
+        : `Dicht, ${next.toLocaleDateString("nl-NL", {
             weekday: "short",
             timeZone: "Europe/Amsterdam",
           })} ${hhmm(next)} open`;

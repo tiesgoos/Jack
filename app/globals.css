@@ -2,17 +2,22 @@
 @import "leaflet/dist/leaflet.css";
 
 @theme {
-  --color-ink: #0c0908;
-  --color-panel: #171210;
-  --color-panel-2: #221a16;
-  --color-edge: #3a2b23;
-  --color-amber: #e8a33d;
-  --color-amber-dim: #a9742a;
-  --color-foam: #f2e4cd;
-  --color-muted: #9b8a7c;
-  --color-open: #6fbf73;
-  --color-shut: #b4564f;
-  --font-display: ui-serif, Georgia, "Times New Roman", serif;
+  /* Hout, messing, perkament en sepia-inkt; rood is voor de naald en de hoofdknop */
+  --color-ink: #2b1810;
+  --color-panel: #382115;
+  --color-panel-2: #492d1d;
+  --color-edge: #684630;
+  --color-amber: #e3ac4e;
+  --color-amber-dim: #b98537;
+  --color-foam: #fbf1dc;
+  --color-muted: #cdb49a;
+  --color-open: #93cf85;
+  --color-shut: #f39a83;
+  --color-parchment: #ecd9a8;
+  --color-sepia: #3b2314;
+  --color-tap: #b3301f;
+  --font-display: var(--font-oleo), Georgia, serif;
+  --font-antique: var(--font-fell), Georgia, serif;
 }
 
 :root {
@@ -28,24 +33,60 @@ body {
 }
 
 body {
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-familjen), system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+/* Lambrisering: smalle houten planken achter het kompas */
+.planks {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.28) 0 1px,
+    rgba(255, 226, 180, 0.045) 1px 3px,
+    transparent 3px 58px
+  );
+  background-position: center;
+}
+
+/* Het kompas past zich aan de ruimte aan die op het scherm overblijft */
+.compass-box {
+  container-type: size;
+}
+
+.compass {
+  border-radius: 999px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5);
+}
+
+.compass-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.needle {
+  filter: drop-shadow(0 2px 2px rgba(40, 20, 5, 0.45));
 }
 
 /* Donkere kaarttegels passend bij de rest */
 .leaflet-container {
-  background: #0c0908;
+  background: var(--color-ink);
   font: inherit;
 }
 
 .leaflet-control-attribution {
-  background: rgba(12, 9, 8, 0.75) !important;
+  background: rgba(43, 24, 16, 0.8) !important;
   color: var(--color-muted) !important;
   font-size: 10px !important;
 }
 
 .leaflet-control-attribution a {
-  color: var(--color-amber-dim) !important;
+  color: var(--color-amber) !important;
 }
 
 .leaflet-popup-content-wrapper,
@@ -68,41 +109,32 @@ body {
 .pin {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   border-radius: 999px;
-  border: 1.5px solid var(--color-amber-dim);
-  background: #1c1512;
-  color: var(--color-amber);
-  font-size: 13px;
-  line-height: 1;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  border: 3px solid var(--color-muted);
+  background: var(--color-parchment);
+  color: var(--color-sepia);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
 }
 
 .pin--open {
-  border-color: var(--color-open);
-  color: var(--color-open);
+  border-color: #3f9a5f;
 }
 
 .pin--target {
-  border-color: var(--color-amber);
-  background: var(--color-amber);
-  color: #1c1512;
-  transform: scale(1.18);
+  border-color: var(--color-tap);
+  background: var(--color-tap);
+  color: var(--color-parchment);
+  transform: scale(1.25);
 }
 
 .pin--me {
   width: 16px;
   height: 16px;
-  border: 2px solid #0c0908;
+  border: 2px solid var(--color-foam);
   background: #4ea1ff;
   box-shadow: 0 0 0 4px rgba(78, 161, 255, 0.25);
-}
-
-@keyframes pulse-ring {
-  0% { transform: scale(0.9); opacity: 0.7; }
-  70% { transform: scale(1.25); opacity: 0; }
-  100% { opacity: 0; }
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -120,4 +152,9 @@ body {
 .tiles-dark {
   filter: invert(1) hue-rotate(185deg) brightness(0.92) contrast(0.92)
     saturate(0.7);
+}
+
+/* De donkergrijze tegels van Esri een tint warmer, zodat ze bij het hout horen. */
+.tiles-warm {
+  filter: sepia(0.55) saturate(1.25) brightness(1.15);
 }

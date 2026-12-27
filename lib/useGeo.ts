@@ -25,7 +25,11 @@ export function useGeolocation() {
       setMessage("Deze browser kent geen locatie.");
       return;
     }
-    if (watchId.current !== null) return;
+    // Na een fout of weigering opnieuw beginnen, anders doet de knop niets meer.
+    if (watchId.current !== null) {
+      navigator.geolocation.clearWatch(watchId.current);
+      watchId.current = null;
+    }
 
     setStatus("asking");
     watchId.current = navigator.geolocation.watchPosition(
@@ -88,6 +92,8 @@ type DeviceOrientationCtor = {
  * iOS geeft webkitCompassHeading (al t.o.v. het ware noorden) maar vraagt
  * eerst om toestemming, en dat mag alleen vanuit een tik van de gebruiker.
  * Android levert alpha via deviceorientationabsolute; daar is heading 360-alpha.
+ * De gewone deviceorientation is op Android relatief: alpha telt dan vanaf een
+ * willekeurige beginstand en zegt niets over het noorden. Die slaan we over.
  */
 export function useCompassHeading() {
   const [heading, setHeading] = useState<number | null>(null);
@@ -119,7 +125,8 @@ export function useCompassHeading() {
         setStatus("ok");
         return;
       }
-      if (typeof e.alpha === "number") {
+      const absolute = e.type === "deviceorientationabsolute" || e.absolute;
+      if (absolute && typeof e.alpha === "number") {
         // alpha telt tegen de klok in vanaf het noorden
         const screenAngle =
           typeof screen !== "undefined" && screen.orientation
@@ -149,13 +156,13 @@ export function useCompassHeading() {
         return;
       }
     }
-    attach();
-  }, [attach]);
+    setStatus((s) => (s === "ok" ? s : "idle"));
+  }, []);
 
-  // Op Android/desktop kunnen we gewoon meteen luisteren.
-  useEffect(() => {
-    if (status === "idle") attach();
-  }, [status, attach]);
+  // Altijd meteen luisteren. Op de iPhone komt er pas iets binnen na
+  // toestemming; nieuwe versies van Chrome kennen die vraag ook, maar geven de
+  // richting vaak al zonder.
+  useEffect(() => attach(), [attach]);
 
   return { heading, status, request };
 }
@@ -168,22 +175,17 @@ export function useSmoothAngle(target: number | null, factor = 0.18) {
 
   useEffect(() => {
     if (target == null) return;
-    const delta = ((((target - goal.current) % 360) + 540) % 360) - 180;
-    goal.current += delta;
-  }, [target]);
+    goal.current += ((((target - goal.current) % 360) + 540) % 360) - 180;
 
-  useEffect(() => {
-    if (target == null) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     const tick = () => {
       const diff = goal.current - current.current;
-      if (Math.abs(diff) < 0.05) {
-        current.current = goal.current;
-      } else {
-        current.current += diff * factor;
-      }
+      const done = still || Math.abs(diff) < 0.05;
+      current.current = done ? goal.current : current.current + diff * factor;
       setAngle(current.current);
-      frame = requestAnimationFrame(tick);
+      // Stoppen als hij er is, anders tekent hij door en kost dat batterij.
+      if (!done) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);

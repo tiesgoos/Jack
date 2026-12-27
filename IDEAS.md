@@ -1,6 +1,7 @@
 # Ideeën voor later
 
-Nog niets van dit alles is gebouwd. Notities zodat we het later kunnen
+Punt 2 (behalve ontbrekende tijden aanvullen) en punt 3 zijn op 27 december 2026
+gebouwd, de Ierse pubs nog niet. Notities zodat we het later kunnen
 oppakken zonder opnieuw uit te zoeken hoe het zat.
 
 ---

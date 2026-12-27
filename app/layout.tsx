@@ -1,5 +1,23 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { SPLASH } from "@/lib/splash";
 import "./globals.css";
+
+const oleo = localFont({
+  src: "./fonts/oleo-script-swash-caps.woff2",
+  variable: "--font-oleo",
+  weight: "700",
+});
+const familjen = localFont({
+  src: "./fonts/familjen-grotesk.woff2",
+  variable: "--font-familjen",
+  weight: "400 700",
+});
+const fell = localFont({
+  src: "./fonts/im-fell-dw-pica.woff2",
+  variable: "--font-fell",
+  weight: "400",
+});
 
 export const metadata: Metadata = {
   title: "Bruine Kroegen Amsterdam",
@@ -10,7 +28,13 @@ export const metadata: Metadata = {
     capable: true,
     title: "Bruine Kroegen",
     statusBarStyle: "black-translucent",
+    startupImage: SPLASH.map(([w, h, ratio]) => ({
+      url: `/splash/${w}x${h}@${ratio}.png`,
+      media: `(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${ratio}) and (orientation: portrait)`,
+    })),
   },
+  // Next zet zelf alleen de nieuwe naam; iOS toont het startscherm hierop.
+  other: { "apple-mobile-web-app-capable": "yes" },
   icons: {
     icon: "/icon.svg",
     apple: "/apple-icon.png",
@@ -18,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0908",
+  themeColor: "#2b1810",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -32,7 +56,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="nl">
+    <html lang="nl" className={`${oleo.variable} ${familjen.variable} ${fell.variable}`}>
       <body>{children}</body>
     </html>
   );
